@@ -16,7 +16,7 @@ export interface ProjectItem {
 // ============================================================================
 const featuredProjects: ProjectItem[] = [
   {
-    title: 'Alder Vane',
+    title: 'Fossil Ecuador',
     category: 'Tienda Online',
     description: 'E-commerce internacional con diseño minimalista, optimización de conversión y medición de campañas.',
     url: 'https://www.fossil.com.ec/',

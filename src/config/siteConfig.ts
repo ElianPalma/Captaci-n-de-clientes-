@@ -9,7 +9,7 @@ export const ACTIVE_MARKET: MarketKey = 'ES';
 export const CONTACT_CONFIG = {
   brandName: 'ELIAN.DEV',
   // Actualiza este correo cuando compres tu dominio corporativo
-  email: 'hola@tudominio.com',CONTACT_CONFIG.profileImage
+  email: 'hola@tudominio.com',
   whatsappNumber: '5804128231012',
   portfolioUrl: 'https://elianpalma.com',
   linkedinUrl: 'https://www.linkedin.com/in/elian-wilfredo-palma-munoz/',

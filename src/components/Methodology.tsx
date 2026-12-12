@@ -1,5 +1,5 @@
 import { currentMarket } from '../config/siteConfig';
-import { Zap, Wallet, Landmark, CreditCard, Banknote, Smartphone } from 'lucide-react';
+import { Landmark } from 'lucide-react';
 
 interface Step {
   title: string;
