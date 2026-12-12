@@ -16,25 +16,25 @@ export interface ProjectItem {
 // ============================================================================
 const featuredProjects: ProjectItem[] = [
   {
-    title: 'Alder Vane',
-    category: 'Tienda Online · Shopify',
-    description: 'E-commerce internacional con diseño minimalista, optimización de conversión y medición de campañas.',
-    url: 'https://alder-vane.com',
-    image: '/images/proyectos/alder-vane.webp',
-  },
-  {
-    title: 'Proyecto Corporativo 2',
-    category: 'Web Informativa',
-    description: 'Sitio corporativo rápido y adaptable a móvil diseñado para captar solicitudes de presupuesto.',
-    url: 'https://elianpalma.com',
-    image: '/images/proyectos/proyecto-2.webp',
-  },
-  {
-    title: 'Proyecto E-commerce 3',
+    title: 'Fossil',
     category: 'Tienda Online',
-    description: 'Catálogo estructurado por categorías con pasarela de pagos integrada y experiencia de compra ágil.',
-    url: 'https://elianpalma.com',
-    image: '/images/proyectos/proyecto-3.webp',
+    description: 'E-commerce internacional con diseño minimalista, optimización de conversión y medición de campañas.',
+    url: 'https://www.fossil.com.ec,
+    image: '/images/proyectos/fossil.png',
+  },
+  {
+    title: 'Arandu',
+    category: 'Tienda Online',
+    description: 'E-commerce internacional con diseño minimalista, optimización de conversión y medición de campañas.',
+    url: 'https://arandu.com.ar/',
+    image: '/images/proyectos/arandu.png',
+  },
+  {
+    title: 'Bodega Septima',
+    category: 'Tienda Online',
+    description: 'E-commerce internacional con diseño minimalista, optimización de conversión y medición de campañas.',
+    url: 'https://tienda.bodegaseptima.com/',
+    image: '/images/proyectos/bodega.png',
   },
 ];
 
