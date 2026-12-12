@@ -16,10 +16,10 @@ export interface ProjectItem {
 // ============================================================================
 const featuredProjects: ProjectItem[] = [
   {
-    title: 'Fossil',
+    title: 'Alder Vane',
     category: 'Tienda Online',
     description: 'E-commerce internacional con diseño minimalista, optimización de conversión y medición de campañas.',
-    url: 'https://www.fossil.com.ec,
+    url: 'https://www.fossil.com.ec/',
     image: '/images/proyectos/fossil.png',
   },
   {
