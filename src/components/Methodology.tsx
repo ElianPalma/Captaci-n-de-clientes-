@@ -1,3 +1,4 @@
+import { currentMarket } from '../config/siteConfig';
 import { Zap, Wallet, Landmark, CreditCard, Banknote, Smartphone } from 'lucide-react';
 
 interface Step {
@@ -90,44 +91,10 @@ const phases: Phase[] = [
   },
 ];
 
-const paymentMethods = [
-  {
-    icon: Banknote,
-    name: 'Transferencia Bancaria',
-    description: 'En euros (EUR) y en dólares (USD)',
-    highlight: false,
-  },
-  {
-    icon: Zap,
-    name: 'Binance Pay',
-    description: 'USDT / USDC',
-    highlight: true,
-  },
-  {
-    icon: Smartphone,
-    name: 'Airtm',
-    description: 'Wallet digital',
-    highlight: false,
-  },
-  {
-    icon: Wallet,
-    name: 'Bybit',
-    description: 'USDT / USDC',
-    highlight: false,
-  },
-  {
+const paymentMethods = currentMarket.paymentMethods.map((m) => ({
+    ...m,
     icon: Landmark,
-    name: 'Facebank',
-    description: 'Transferencia USA',
-    highlight: false,
-  },
-  {
-    icon: CreditCard,
-    name: 'Zinli',
-    description: 'Wallet digital',
-    highlight: false,
-  },
-];
+  }));
 
 export default function Methodology() {
   return (

@@ -6,7 +6,7 @@ interface NavigationProps {
 }
 
 const navLinks = [
-  { id: 'auditoria', label: 'Auditoría', mobileLabel: 'Auditoría Técnica' },
+  { id: 'proyectos', label: 'Proyectos', mobileLabel: 'Proyectos Recientes' },
   { id: 'sobre-mi', label: 'Sobre mí', mobileLabel: 'Sobre mí' },
   { id: 'precios', label: 'Planes', mobileLabel: 'Planes y Precios' },
   { id: 'proceso', label: 'Proceso', mobileLabel: 'Proceso de Trabajo' },

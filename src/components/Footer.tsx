@@ -1,3 +1,4 @@
+import { CONTACT_CONFIG, currentMarket } from '../config/siteConfig';
 import { useState } from 'react';
 import { Mail, MapPin, Clock, X, Send, Check } from 'lucide-react';
 
@@ -8,7 +9,7 @@ export default function Footer() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    countryCode: '+58',
+    countryCode: currentMarket.defaultPhoneCode,
     phone: '',
     message: ''
   });
@@ -71,7 +72,7 @@ export default function Footer() {
 
       if (response.ok) {
         setIsSuccess(true);
-        setFormData({ name: '', email: '', countryCode: '+58', phone: '', message: '' });
+        setFormData({ name: '', email: '', countryCode: currentMarket.defaultPhoneCode, phone: '', message: '' });
         setTimeout(() => setIsSuccess(false), 5000);
       } else {
          throw new Error('Error en la respuesta del servidor');
@@ -107,21 +108,21 @@ export default function Footer() {
                 <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4 text-cyan-400" />
                 </div>
-                <a href="mailto:elianwilfredo17@gmail.com" className="text-sm sm:text-base hover:text-cyan-400 transition-colors font-medium break-all">
-                  elianwilfredo17@gmail.com
+                <a href={`mailto:${CONTACT_CONFIG.email}`} className="text-sm sm:text-base hover:text-cyan-400 transition-colors font-medium break-all">
+                  {CONTACT_CONFIG.email}
                 </a>
               </div>
               <div className="flex items-center gap-4 text-slate-300">
                 <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4 text-cyan-400" />
                 </div>
-                <span className="text-sm sm:text-base font-medium">Venezuela · Operación 100% Remota</span>
+                <span className="text-sm sm:text-base font-medium">{currentMarket.footerLocation}</span>
               </div>
               <div className="flex items-center gap-4 text-slate-300">
                 <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4 text-cyan-400" />
                 </div>
-                <span className="text-sm sm:text-base font-medium">Soporte y Entregas en Horario CET (España)</span>
+                <span className="text-sm sm:text-base font-medium">{currentMarket.footerSchedule}</span>
               </div>
             </div>
           </div>

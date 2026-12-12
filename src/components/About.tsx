@@ -1,3 +1,4 @@
+import { CONTACT_CONFIG } from '../config/siteConfig';
 import { Linkedin } from 'lucide-react';
 import { useState } from 'react';
 
@@ -9,7 +10,7 @@ export default function About() {
     role: 'Arquitecto Full Stack & Desarrollador Web',
     bio: 'Me encargo personalmente de cada fase de tu proyecto: estrategia, diseño de interfaz, desarrollo, SEO y analítica. Soy especialista en desarrollo web a medida (Frontend/Backend) y optimización de rendimiento, para entregarte ecosistemas digitales rápidos, seguros y orientados a conversión.',
     image:
-      'https://media.licdn.com/dms/image/v2/D5603AQFeS_2lR1KOTA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1681421295448?e=1775088000&v=beta&t=l2ffEPIBGmmESqCI4k1Z_ccdvcOiD_V1vLB5bJU5YtY',
+      CONTACT_CONFIG.profileImage,
     linkedin: 'https://www.linkedin.com/in/elian-wilfredo-palma-munoz/',
     skills: ['Desarrollo Frontend/Backend', 'Diseño UI/UX', 'SEO Técnico', 'Analítica y Conversión'],
   };

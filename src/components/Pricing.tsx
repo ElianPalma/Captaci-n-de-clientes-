@@ -1,3 +1,4 @@
+import { currentMarket } from '../config/siteConfig';
 import { useState, useEffect } from 'react';
 import { Check, ArrowRight, X, Globe, ShoppingCart, LifeBuoy, Sparkles, ShieldCheck, Palette, Headphones } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -45,7 +46,7 @@ const categories: Category[] = [
       {
         name: 'Landing',
         tag: '1 página',
-        price: '$600',
+        price: currentMarket.prices.landing,
         description: 'Una página de alto impacto pensada para captar leads.',
         features: [
           'Diseño exclusivo en Figma',
@@ -60,12 +61,12 @@ const categories: Category[] = [
       {
         name: 'Web de Varias Pestañas',
         tag: 'Multipágina',
-        price: '$1,000',
+        price: currentMarket.prices.informativa,
         description: 'Sitio corporativo completo para ganar autoridad y captar clientes.',
         features: [
           'Todo lo incluido en Landing',
           'Sitio corporativo con varias secciones',
-          'Analítica Server-Side (Google Tag Manager)',
+          'Medición de visitas y conversiones (Google Analytics)',
           'Mapas de calor y comportamiento',
           'Embudos de conversión base',
           'Optimización y soporte por 30 días',
@@ -106,12 +107,12 @@ const categories: Category[] = [
       {
         name: 'Tienda de Varias Pestañas',
         tag: 'E-commerce completo',
-        price: '$1,500',
+        price: currentMarket.prices.ecommerce,
         priceNote: 'desde',
         description: 'Tienda online completa a medida, pensada para escalar tu facturación.',
         features: [
           'Catálogo por categorías y checkout sin fricción',
-          'GTM Server-Side para e-commerce',
+          'Seguimiento de ventas y campañas (Meta y Google)',
           'Embudos de conversión y carritos abandonados',
           'Pasarelas de pago seguras',
           'Optimización continua y soporte técnico',
@@ -265,7 +266,7 @@ function PlanCard({ plan, categoryTitle, isPost, includes, onSelect }: PlanCardP
             <div className="flex items-baseline gap-2">
               {plan.priceNote && <span className="text-slate-400 text-sm font-medium">{plan.priceNote}</span>}
               <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight">{plan.price}</span>
-              <span className="text-slate-500 text-sm">USD</span>
+              <span className="text-slate-500 text-sm">{currentMarket.currency}</span>
             </div>
             <div className="text-xs text-slate-500 mt-1">Pago único por proyecto</div>
           </>
