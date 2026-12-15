@@ -3,62 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-slate-900 text-white antialiased;
-  }
-
-  ::selection {
-    background: rgba(6, 182, 212, 0.35);
-    color: #fff;
-  }
-
-  button:focus-visible,
-  a:focus-visible {
-    outline: 2px solid #22d3ee;
-    outline-offset: 2px;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-ink font-sans text-white antialiased; }
+  :focus-visible { outline: 3px solid #c9a45c; outline-offset: 2px; }
 }
 
-@layer utilities {
-  input[type='range'].slider::-webkit-slider-thumb {
-    appearance: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
-    cursor: pointer;
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
-  }
-
-  input[type='range'].slider::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
-  }
-
-  input[type='range'].slider::-webkit-slider-runnable-track {
-    background: linear-gradient(
-      to right,
-      #06b6d4 0%,
-      #10b981 var(--value, 50%),
-      #334155 var(--value, 50%),
-      #334155 100%
-    );
-  }
-
-  .animate-pulse {
-    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .delay-1000 {
-    animation-delay: 1s;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -1,107 +1,80 @@
-export type MarketKey = 'ES' | 'MX';
-
-// ============================================================================
-// CAMBIA SOLO ESTA LÍNEA PARA DUPLICAR LA LANDING ENTRE ESPAÑA Y MÉXICO
-// 'ES' = España (Euros, SEPA, +34) | 'MX' = México (Dólares, USD, +52)
-// ============================================================================
-export const ACTIVE_MARKET: MarketKey = 'ES';
-
-export const CONTACT_CONFIG = {
-  brandName: 'ELIAN.DEV',
-  // Actualiza este correo cuando compres tu dominio corporativo
-  email: 'hola@tudominio.com',
-  whatsappNumber: '5804128231012',
+export const CONTACT = {
+  brand: 'Palma Desarrollo',
+  owner: 'Elian Palma Muñoz',
+  // Confirma que este buzón existe antes de publicar.
+  email: 'hola@palmadesarrollo.com',
+  // Formato internacional sin "+" y sin el 0 inicial de Venezuela.
+  whatsapp: '584128231012',
   portfolioUrl: 'https://elianpalma.com',
   linkedinUrl: 'https://www.linkedin.com/in/elian-wilfredo-palma-munoz/',
-  // Sube tu foto en: public/images/elian-perfil.jpg
-  profileImage: '/images/elian.png',
 };
 
-export interface MarketConfig {
-  code: MarketKey;
-  countryName: string;
-  currency: 'EUR' | 'USD';
-  defaultPhoneCode: string;
-  heroBadge: string;
-  heroSubline: string;
-  prices: {
-    landing: string;
-    informativa: string;
-    tiendaLanding: string;
-    ecommerce: string;
-  };
-  paymentMethods: {
-    name: string;
-    description: string;
-    highlight?: boolean;
-  }[];
-  footerLocation: string;
-  footerSchedule: string;
+// Fase 3: pega aquí la URL del Custom Webhook de Make.
+export const WEBHOOK_URL = '';
+
+// Pega el ID del contenedor (GTM-XXXXXXX). Vacío = solo GA4 directo.
+export const GTM_ID = '';
+export const GA4_ID = 'G-VFLC4WZNFL';
+
+export const whatsappUrl = (text: string) =>
+  `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+
+// Deben coincidir carácter por carácter con las opciones del campo en Airtable.
+export const BUDGETS = ['300 € – 500 €', '500 € – 800 €', '800 € – 1.500 €', 'Más de 2.000 €'] as const;
+
+export interface Plan {
+  id: 'Landing Page' | 'Web Informativa' | 'Tienda Online';
+  price: string;
+  forWho: string;
+  delivery: string;
+  features: string[];
+  recommended?: boolean;
 }
 
-export const MARKETS: Record<MarketKey, MarketConfig> = {
-  ES: {
-    code: 'ES',
-    countryName: 'España',
-    currency: 'EUR',
-    defaultPhoneCode: '+34',
-    heroBadge: 'Desarrollo Web Profesional · +7 Años de Experiencia',
-    heroSubline: 'Diseño y desarrollo web rápido, profesional y listo para vender para autónomos y empresas en España.',
-    prices: {
-      landing: '300 €',
-      informativa: '700 €',
-      tiendaLanding: 'Consultar',
-      ecommerce: '1.200 €',
-    },
-    paymentMethods: [
-      {
-        name: 'Transferencia Bancaria SEPA',
-        description: 'Transferencia local en Euros (EUR) a cuenta europea',
-        highlight: true,
-      },
-      {
-        name: 'Transferencia Internacional',
-        description: 'Pagos en EUR o USD para empresas',
-      },
-      {
-        name: 'Esquema 50% / 50%',
-        description: '50% al iniciar y 50% al aprobar la entrega final',
-      },
+// Plazos e inclusiones: revísalos antes de publicar, son tu compromiso con el cliente.
+export const PLANS: Plan[] = [
+  {
+    id: 'Landing Page',
+    price: '300 €',
+    forWho: 'Para captar contactos con un servicio o una campaña.',
+    delivery: '5 a 7 días hábiles',
+    features: [
+      'Una página diseñada a medida, pensada primero para móvil',
+      'Formulario que guarda cada contacto automáticamente',
+      'Botón de WhatsApp',
+      'Medición de visitas y contactos (Google Analytics)',
+      'SEO básico',
+      '30 días de soporte',
     ],
-    footerLocation: 'Operación 100% Remota · Clientes en España y Europa',
-    footerSchedule: 'Atención y Entregas en Horario CET (España)',
   },
-  MX: {
-    code: 'MX',
-    countryName: 'México',
-    currency: 'USD',
-    defaultPhoneCode: '+52',
-    heroBadge: 'Desarrollo Web Profesional · +7 Años de Experiencia',
-    heroSubline: 'Diseño y desarrollo web rápido, profesional y listo para vender para negocios y pymes en México.',
-    prices: {
-      landing: '$250',
-      informativa: '$600',
-      tiendaLanding: 'Consultar',
-      ecommerce: '$1,000',
-    },
-    paymentMethods: [
-      {
-        name: 'Transferencia Bancaria (USD)',
-        description: 'Transferencia internacional o cuenta en EE. UU. (Facebank)',
-        highlight: true,
-      },
-      {
-        name: 'Pago por Hitos',
-        description: 'Sin mensualidades ocultas, pago único por proyecto',
-      },
-      {
-        name: 'Esquema 50% / 50%',
-        description: '50% al iniciar y 50% al aprobar la entrega final',
-      },
+  {
+    id: 'Web Informativa',
+    price: '700 €',
+    forWho: 'Para negocios locales y profesionales que necesitan confianza y contactos.',
+    delivery: '10 a 15 días hábiles',
+    recommended: true,
+    features: [
+      'Todo lo de la Landing Page',
+      'Varias páginas: inicio, servicios, sobre ti y contacto',
+      'Mapas de calor para ver qué hacen tus visitantes',
+      'SEO en cada página',
+      '30 días de soporte',
     ],
-    footerLocation: 'Operación 100% Remota · Clientes en México y LATAM',
-    footerSchedule: 'Atención directa en Horario Ciudad de México (CST)',
   },
-};
+  {
+    id: 'Tienda Online',
+    price: '1.200 €',
+    forWho: 'Para vender tus productos y cobrar en tu propia web.',
+    delivery: '20 a 25 días hábiles',
+    features: [
+      'Catálogo que gestionas tú',
+      'Pasarela de pago configurada',
+      'Carrito y compra sencilla desde el móvil',
+      'Medición de ventas y campañas',
+      '30 días de soporte',
+    ],
+  },
+];
 
-export const currentMarket = MARKETS[ACTIVE_MARKET];
+export const HOSTING_NOTE =
+  'Dominio y hosting no están incluidos: los pagas a tu nombre al proveedor y yo los configuro.';
